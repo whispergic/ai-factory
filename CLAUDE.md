@@ -16,7 +16,7 @@ repositories in the organization, verify the changes and open PRs.
 - Organization: `whispergic`, Free plan.
 - Repositories:
   - `ai-factory` — this factory (policies, scripts, docs).
-  - `sh4r-common` — first target repository (stack: TBD).
+  - `sh4r-common` — first target repository (stack: TypeScript + Bun).
 - Organization rulesets aren't enforced on the Free plan → the ruleset is applied to each
   repository separately. Source of truth: `policies/github/rulesets/main-protection.json`.
 - Rules for `main`: changes only via PR, squash-merge only, linear history,
@@ -31,7 +31,8 @@ repositories in the organization, verify the changes and open PRs.
 - A separate bot identity is deferred (see below).
 
 ## Working on target repositories
-- Always start Claude Code in `ai-factory`, so these rules (and later the skills) apply.
+- Always start Claude Code in `ai-factory`, so these rules and the skills apply.
+- Skills live in `.claude/skills/`. For TypeScript repos use `typescript-developer`.
 - Target repositories are cloned into `workspace/<repo>`, which git ignores in `ai-factory`:
   `gh repo clone whispergic/<repo> workspace/<repo>`.
 - Every git and `gh` command for a target repo runs inside its folder
