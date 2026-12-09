@@ -16,7 +16,16 @@ repositories in the organization, verify the changes and open PRs.
 - Organization: `whispergic`, Free plan.
 - Repositories:
   - `ai-factory` — this factory (policies, scripts, docs).
-  - `sh4r-common` — first target repository (stack: TypeScript + Bun).
+  - `sh4r-common` — shared building blocks: clock, logger, serializers (TypeScript + Bun).
+  - `sh4r-channel` — transport-independent bidirectional channel: `IBiChannel`, factory,
+    envelope, `BiChannel` base class (TypeScript + Bun).
+  - `sh4r-channel-iroh` — iroh transport for `sh4r-channel` (TypeScript + Bun).
+- New repository checklist (owner's decisions, Claude only suggests them):
+  - It needs a first commit on `main` (for example a README from the web UI). An empty repo has no
+    base for a PR.
+  - Apply the policies: `scripts/apply-github-policies.sh <repo>`. Only run it when the owner
+    asks, because it changes live organization settings.
+  - Add the repo to the list above.
 - Organization rulesets aren't enforced on the Free plan → the ruleset is applied to each
   repository separately. Source of truth: `policies/github/rulesets/main-protection.json`.
 - Rules for `main`: changes only via PR, squash-merge only, linear history,
@@ -46,16 +55,18 @@ repositories in the organization, verify the changes and open PRs.
 - Trunk-based: `main` is always working; branches are short-lived.
 - Branches: `agent/<task>-<slug>` for changes made by Claude Code; `feat/…`, `fix/…`, `chore/…` for humans.
 - Commit messages and PR titles follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:` …).
+- A change across several repos = one branch and one PR per repo, opened in dependency order
+  (`sh4r-common` first). The PR descriptions say which PRs belong together.
 
 ## Plan and status
 - [x] Step 1. Ruleset on `main` in both repositories; a direct push to `main` is rejected.
-- [ ] Step 2. Started in `ai-factory`, Claude Code clones `sh4r-common` into `workspace/`,
+- [x] Step 2. Started in `ai-factory`, Claude Code clones `sh4r-common` into `workspace/`,
       makes a small change on an `agent/…` branch, pushes it and opens a PR in `sh4r-common`;
       the owner reviews and squash-merges.
 
 ## Deferred (not now)
 Separate bot identity for changes (machine user or GitHub App), factory CLI in Bun,
-multi-repository tasks, containers/sandboxes, release-please and releases,
+automated multi-repository tasks, containers/sandboxes, release-please and releases,
 packs/plugins, other agents (Codex, Antigravity).
 
 ## Rules for Claude in this repository
