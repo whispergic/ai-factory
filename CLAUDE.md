@@ -50,6 +50,10 @@ repositories in the organization, verify the changes and open PRs.
 - Formatting and linting: one Biome config, `biome.json` in the `ai-factory` root, covers all of
   `workspace/`. Run `bun install` once in `ai-factory`, then `bun run check` / `bun run fix`
   (optionally with a path such as `workspace/<repo>`).
+- Commands for all repos in `workspace/`, run from the `ai-factory` root:
+  - `bun run setup`: clone the organization's repos that are missing, `bun install` everywhere.
+  - `bun run test` / `bun run typecheck`: in every repo (not `bun test`, which is Bun's own runner).
+  - `bun run verify`: Biome check, typecheck and tests for everything.
 
 ## Git flow
 - Trunk-based: `main` is always working; branches are short-lived.
