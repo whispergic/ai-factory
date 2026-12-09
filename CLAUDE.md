@@ -30,6 +30,14 @@ repositories in the organization, verify the changes and open PRs.
   doesn't let you approve your own PR.
 - A separate bot identity is deferred (see below).
 
+## Working on target repositories
+- Always start Claude Code in `ai-factory`, so these rules (and later the skills) apply.
+- Target repositories are cloned into `workspace/<repo>`, which git ignores in `ai-factory`:
+  `gh repo clone whispergic/<repo> workspace/<repo>`.
+- Every git and `gh` command for a target repo runs inside its folder
+  (`cd workspace/<repo>` or `git -C workspace/<repo> …`). Branches, commits and PRs go
+  to that repo, never to `ai-factory`.
+
 ## Git flow
 - Trunk-based: `main` is always working; branches are short-lived.
 - Branches: `agent/<task>-<slug>` for changes made by Claude Code; `feat/…`, `fix/…`, `chore/…` for humans.
@@ -37,8 +45,9 @@ repositories in the organization, verify the changes and open PRs.
 
 ## Plan and status
 - [x] Step 1. Ruleset on `main` in both repositories; a direct push to `main` is rejected.
-- [ ] Step 2. Claude Code makes a small change locally on an `agent/…` branch, pushes it and
-      opens a PR; the owner reviews and squash-merges.
+- [ ] Step 2. Started in `ai-factory`, Claude Code clones `sh4r-common` into `workspace/`,
+      makes a small change on an `agent/…` branch, pushes it and opens a PR in `sh4r-common`;
+      the owner reviews and squash-merges.
 
 ## Deferred (not now)
 Separate bot identity for changes (machine user or GitHub App), factory CLI in Bun,
