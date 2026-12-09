@@ -1,6 +1,6 @@
 ---
 name: typescript-developer
-description: Conventions for creating or changing TypeScript code in a target repository under workspace/ (Bun stack). Use before writing any TypeScript there - project setup, folder layout, naming, dependency injection, error handling, SOLID, tests in AAA format, and the checks to run before committing.
+description: Conventions for creating or changing TypeScript code in a target repository under workspace/ (Bun stack). Use before writing any TypeScript there - project setup, folder layout, naming, dependency injection, error handling, SOLID, tests in AAA format, Biome formatting/linting, and the checks to run before committing.
 ---
 
 # TypeScript developer
@@ -137,11 +137,29 @@ test("now() returns the time given to the constructor", () => {
 });
 ```
 
+## Formatting and linting (Biome)
+
+- There is **one** Biome config: `biome.json` at the ai-factory root. It covers every repo in
+  `workspace/`. Never add a `biome.json` or Biome dependency to a target repo.
+- Run Biome from the ai-factory root (`bun install` there once):
+  - `bun run fix workspace/<repo>`: format, apply safe lint fixes, organize imports.
+  - `bun run check workspace/<repo>`: verify only, no changes.
+  - `bun run format` / `bun run lint`: only one of the two. Without a path they cover all of
+    `workspace/`.
+- Biome enforces part of this skill: no empty blocks (`catch {}`), no useless `catch`, no
+  floating promises, `import type` for types, interfaces named `I…`, PascalCase file names
+  (`index.ts` allowed).
+- Fix lint errors in the code. Don't disable rules with `biome-ignore` comments, and don't
+  change `biome.json` as part of a target-repo task.
+
 ## Done when
 
-Run both inside `workspace/<repo>` before every commit. Both must pass:
+All must pass before every commit:
 
 ```sh
+# in workspace/<repo>
 bun test
 bun run typecheck
+# in the ai-factory root
+bun run check workspace/<repo>
 ```

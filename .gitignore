@@ -1,2 +1,5 @@
 # Clones of target repositories (see CLAUDE.md → Working on target repositories)
 workspace/
+
+# Dependencies of the factory tooling (Biome)
+node_modules/

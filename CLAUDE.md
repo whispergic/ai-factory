@@ -38,6 +38,9 @@ repositories in the organization, verify the changes and open PRs.
 - Every git and `gh` command for a target repo runs inside its folder
   (`cd workspace/<repo>` or `git -C workspace/<repo> …`). Branches, commits and PRs go
   to that repo, never to `ai-factory`.
+- Formatting and linting: one Biome config, `biome.json` in the `ai-factory` root, covers all of
+  `workspace/`. Run `bun install` once in `ai-factory`, then `bun run check` / `bun run fix`
+  (optionally with a path such as `workspace/<repo>`).
 
 ## Git flow
 - Trunk-based: `main` is always working; branches are short-lived.
