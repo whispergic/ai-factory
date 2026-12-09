@@ -3,10 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "setup": "scripts/setup-workspace.sh",
     "format": "biome format --write",
     "lint": "biome lint",
     "fix": "biome check --write",
-    "check": "biome check"
+    "check": "biome check",
+    "typecheck": "scripts/each-repo.sh bun run typecheck",
+    "test": "scripts/each-repo.sh bun test",
+    "verify": "biome check && bun run typecheck && bun run test"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10"
