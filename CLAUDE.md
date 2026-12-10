@@ -20,6 +20,8 @@ repositories in the organization, verify the changes and open PRs.
   - `sh4r-channel` — transport-independent bidirectional channel: `IBiChannel`, factory,
     envelope, `BiChannel` base class (TypeScript + Bun).
   - `sh4r-channel-iroh` — iroh transport for `sh4r-channel` (TypeScript + Bun).
+  - `sh4r-rpc` — RPC over `IBiChannel`: Zod-described services, `RpcPeer` with unary and
+    streaming calls, events, OpenTelemetry (TypeScript + Bun).
 - New repository checklist (owner's decisions, Claude only suggests them):
   - It needs a first commit on `main` (for example a README from the web UI). An empty repo has no
     base for a PR.
